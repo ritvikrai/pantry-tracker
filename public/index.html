@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Pantry Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <h1>🥫 Pantry Tracker</h1>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="scanner">📷 Scan</button>
+      <button class="tab" data-tab="pantry">📦 Pantry</button>
+      <button class="tab" data-tab="expiring">⚠️ Expiring</button>
+    </nav>
+
+    <!-- Scanner Tab -->
+    <section id="scanner" class="tab-content active">
+      <div class="scanner-container">
+        <div id="reader"></div>
+        <p class="scanner-hint">Point your camera at a barcode</p>
+      </div>
+      
+      <!-- Product Result -->
+      <div id="product-result" class="product-result hidden">
+        <div class="product-card">
+          <img id="product-image" src="" alt="Product" class="product-image">
+          <div class="product-info">
+            <h3 id="product-name">Product Name</h3>
+            <p id="product-brand" class="product-brand">Brand</p>
+            <p id="product-barcode" class="product-barcode">Barcode</p>
+          </div>
+        </div>
+        <div class="expiry-section">
+          <label for="expiry-date">Expiry Date:</label>
+          <input type="date" id="expiry-date" class="expiry-input">
+        </div>
+        <div class="action-buttons">
+          <button id="add-to-pantry" class="btn btn-primary">Add to Pantry</button>
+          <button id="scan-again" class="btn btn-secondary">Scan Another</button>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Looking up product...</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="scan-error" class="error-message hidden">
+        <p id="error-text">Product not found</p>
+        <button id="retry-scan" class="btn btn-secondary">Try Again</button>
+      </div>
+    </section>
+
+    <!-- Pantry Tab -->
+    <section id="pantry" class="tab-content">
+      <div class="pantry-header">
+        <h2>My Pantry</h2>
+        <span id="pantry-count" class="item-count">0 items</span>
+      </div>
+      <div id="pantry-list" class="item-list">
+        <p class="empty-state">Your pantry is empty. Scan some items!</p>
+      </div>
+    </section>
+
+    <!-- Expiring Soon Tab -->
+    <section id="expiring" class="tab-content">
+      <div class="pantry-header">
+        <h2>⚠️ Expiring Soon</h2>
+        <span class="subtitle">Items expiring within 7 days</span>
+      </div>
+      <div id="expiring-list" class="item-list">
+        <p class="empty-state">No items expiring soon. Great job!</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
