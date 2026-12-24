@@ -218,6 +218,15 @@ async function loadExpiringSoon() {
   }
 }
 
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function renderPantryList(items, container, isExpiringView = false) {
   if (items.length === 0) {
     container.innerHTML = `<p class="empty-state">${
@@ -258,10 +267,10 @@ function renderPantryList(items, container, isExpiringView = false) {
     
     return `
       <div class="pantry-item ${expiryClass}" data-id="${item.id}">
-        <img src="${imageUrl}" alt="${item.name}" class="pantry-item-image" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23f0f0f0%22 width=%22100%22 height=%22100%22/></svg>'">
+        <img src="${imageUrl}" alt="${escapeHtml(item.name)}" class="pantry-item-image" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%23f0f0f0%22 width=%22100%22 height=%22100%22/></svg>'">
         <div class="pantry-item-info">
-          <div class="pantry-item-name">${item.name}</div>
-          <div class="pantry-item-brand">${item.brand || 'Unknown brand'}</div>
+          <div class="pantry-item-name">${escapeHtml(item.name)}</div>
+          <div class="pantry-item-brand">${item.brand ? escapeHtml(item.brand) : 'Unknown brand'}</div>
           <div class="pantry-item-expiry">${expiryText}</div>
         </div>
         <div class="pantry-item-actions">
